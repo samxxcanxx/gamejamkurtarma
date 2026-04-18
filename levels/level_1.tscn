@@ -731,6 +731,36 @@ texture = SubResource("GradientTexture2D_g0i1v")
 texture_scale = 4.82
 script = ExtResource("24_kdrdr")
 
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+z_index = 2
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(3379, 171)
+color = Color(1, 1, 1, 0.945098)
+texture = SubResource("GradientTexture2D_g0i1v")
+texture_scale = 4.82
+script = ExtResource("24_kdrdr")
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+z_index = 2
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(5891, 177)
+color = Color(1, 1, 1, 0.945098)
+texture = SubResource("GradientTexture2D_g0i1v")
+texture_scale = 4.82
+script = ExtResource("24_kdrdr")
+
+[node name="PointLight2D4" type="PointLight2D" parent="."]
+z_index = 2
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(7000, 132)
+color = Color(1, 1, 1, 0.945098)
+texture = SubResource("GradientTexture2D_g0i1v")
+texture_scale = 4.82
+script = ExtResource("24_kdrdr")
+
 [node name="TimeHUD" parent="." instance=ExtResource("25_kfnvh")]
 
 [editable path="TimeHUD"]

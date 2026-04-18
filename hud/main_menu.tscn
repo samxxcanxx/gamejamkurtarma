@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://cchk8unjyctqc"]
+
+[ext_resource type="Shader" path="res://hud/main_menu.gdshader" id="1_mayle"]
+[ext_resource type="Texture2D" uid="uid://b25qrak3gg0de" path="res://clock0.png" id="2_fyigf"]
+[ext_resource type="FontFile" uid="uid://y4plj0a7eco0" path="res://title_font.ttf" id="3_o6ygi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ee0i7"]
+shader = ExtResource("1_mayle")
+shader_parameter/base_color = Color(0.347817, 0.347817, 0.347817, 1)
+shader_parameter/pattern_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/pattern_scale = 15.0
+shader_parameter/pattern_speed = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqxtq"]
+bg_color = Color(0.14902, 0.254902, 0.317647, 0.705882)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.416873, 0.365341, 0.163457, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_size = 2
+shadow_offset = Vector2(0, 4)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ee0i7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.830335, 0.830335, 0.830335, 1)
+
+[node name="Clock0" type="Sprite2D" parent="."]
+modulate = Color(0.303233, 0.303233, 0.303233, 0.372549)
+texture_filter = 1
+position = Vector2(960, 330)
+scale = Vector2(8, 8)
+texture = ExtResource("2_fyigf")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.399
+anchor_top = 0.491
+anchor_right = 0.598
+anchor_bottom = 0.586
+offset_left = -0.0800171
+offset_top = -0.280029
+offset_right = 0.839844
+offset_bottom = 0.119995
+theme_override_fonts/font = ExtResource("3_o6ygi")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxFlat_jqxtq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jqxtq")
+text = "Play"

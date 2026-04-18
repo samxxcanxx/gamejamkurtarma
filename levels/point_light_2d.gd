@@ -1,9 +1,9 @@
 extends PointLight2D
 
 # Ayarlar
-@export var min_scale: float = 0.8  # En küçük ışık boyutu
-@export var max_scale: float = 1.2  # En büyük ışık boyutu
-@export var speed: float = 2.0      # Değişim hızı
+@export var min_scale: float = 3.2  # En küçük ışık boyutu
+@export var max_scale: float = 4.0  # En büyük ışık boyutu
+@export var speed: float = 1.0      # Değişim hızı
 
 func _process(delta):
 	# Zamanla (Time) sinüs dalgası oluşturarak pürüzsüz bir git-gel yapıyoruz

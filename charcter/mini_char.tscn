@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://crl8l0ogfiq1s"]
+[gd_scene load_steps=11 format=3 uid="uid://bqreafcqes2rd"]
 
 [ext_resource type="Script" path="res://mini_character.gd" id="1_snslx"]
 [ext_resource type="Texture2D" uid="uid://1hktmy2t2evl" path="res://charcter/alphaBG_tileset.png" id="2_fkqsf"]
