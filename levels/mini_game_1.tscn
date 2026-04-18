@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=4 uid="uid://pgy1fprstbkg"]
+[gd_scene load_steps=5 format=4 uid="uid://63q2yvkoxtk4"]
 
 [ext_resource type="Texture2D" uid="uid://bxonvo6eenxd4" path="res://charcter/tileset_a.png" id="1_owpu6"]
-[ext_resource type="PackedScene" uid="uid://bqreafcqes2rd" path="res://charcter/mini_char.tscn" id="2_q3kk5"]
+[ext_resource type="PackedScene" uid="uid://crl8l0ogfiq1s" path="res://charcter/mini_char.tscn" id="2_q3kk5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r5gxi"]
 texture = ExtResource("1_owpu6")

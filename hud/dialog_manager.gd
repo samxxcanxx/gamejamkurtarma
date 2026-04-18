@@ -23,13 +23,7 @@ func _ready():
 	add_child(type_timer)
 
 func start_dialog(lines: Array[String]):
-	print("\n=========================================")
-	print("🛠️ DEBUG: start_dialog() ÇAĞRILDI!")
-	print("Gelen Cümle Sayısı: ", lines.size())
-	print("Şu an diyalog aktif mi?: ", is_dialog_active)
-	
 	if is_dialog_active or lines.size() == 0:
-		print("⚠️ DEBUG: Diyalog zaten açık veya liste boş, iptal ediliyor.")
 		return
 		
 	dialog_lines = lines
@@ -40,7 +34,6 @@ func start_dialog(lines: Array[String]):
 	show_text()
 
 func show_text():
-	print("📝 DEBUG: Ekrana yazdırılan satır indexi: ", current_line_index)
 	is_typing = true
 	continue_label.hide()
 	
@@ -65,13 +58,11 @@ func _on_typing_finished():
 	is_typing = false
 	text_label.visible_characters = -1 
 	
-	# --- [E] DEVAM ET YAZISI ANİMASYONU ---
-	continue_label.modulate.a = 0.0 # Önce şeffaf yap
-	continue_label.position.y += 10 # 10 piksel aşağı kaydır
+	continue_label.modulate.a = 0.0 
+	continue_label.position.y += 10 
 	continue_label.show()
 	
 	var tween = create_tween().set_parallel(true)
-	# Hem görünür yap hem de eski yerine (yukarı) taşı
 	tween.tween_property(continue_label, "modulate:a", 1.0, 0.4)
 	tween.tween_property(continue_label, "position:y", continue_label.position.y - 10, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -80,28 +71,23 @@ func _input(event):
 		return
 		
 	if event.is_action_pressed("interact"):
-		print("🔘 DEBUG: [E] Tuşuna basıldı! (Şu an yazılıyor mu? = ", is_typing, ")")
-		
-		# 🚨 ÇÖZÜM BURADA: E tuşuna basıldığını Godot'ya bildir ki bu tuşu NPC'ye veya başka yere göndermesin!
 		get_viewport().set_input_as_handled()
 		
 		if is_typing:
-			print("⏭️ DEBUG: Yazı hızlıca atlandı.")
 			type_timer.stop()
 			_on_typing_finished()
 		else:
 			current_line_index += 1
-			print("➡️ DEBUG: Sonraki satıra geçiliyor. Yeni index: ", current_line_index)
-			
 			if current_line_index < dialog_lines.size():
 				show_text()
 			else:
-				print("🛑 DEBUG: Diyalog bitti, kapatılıyor.")
 				end_dialog()
 
 func end_dialog():
-	print("=========================================\n")
 	is_dialog_active = false
 	panel.hide()
 	continue_label.hide()
 	text_label.text = ""
+	
+	if type_timer:
+		type_timer.stop()

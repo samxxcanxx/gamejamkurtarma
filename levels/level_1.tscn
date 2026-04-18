@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://bg74ul88sq7a2"]
+[gd_scene load_steps=39 format=3 uid="uid://bg74ul88sq7a2"]
 
 [ext_resource type="Texture2D" uid="uid://dnimnoyhvmxc6" path="res://object/Building_Centre.png" id="1_8jsc2"]
 [ext_resource type="Script" path="res://levels/level_1.gd" id="1_yidb1"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bnp8cvmifov0r" path="res://charcter/player.tscn" id="2_kh5de"]
 [ext_resource type="Texture2D" uid="uid://ccgpl28a8k06b" path="res://object/Building_Left.png" id="3_bek5a"]
 [ext_resource type="Texture2D" uid="uid://d27qmmkjqk1ey" path="res://object/Building_Right.png" id="4_s7uic"]
+[ext_resource type="Script" path="res://charcter/player.gd" id="5_fter7"]
 [ext_resource type="Texture2D" uid="uid://6jutssmmrvj7" path="res://object/Pavement_2.png" id="5_oc4qr"]
 [ext_resource type="Texture2D" uid="uid://cre0g1w36cmx6" path="res://object/Window_1.png" id="6_hj16c"]
 [ext_resource type="Texture2D" uid="uid://dmmehasf4d7ec" path="res://object/Door.png" id="7_w0akb"]
@@ -133,6 +134,7 @@ texture = ExtResource("1_8jsc2")
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_kh5de")]
 z_index = 2
 position = Vector2(238, 588)
+script = ExtResource("5_fter7")
 
 [node name="BuildingLeft" type="Sprite2D" parent="."]
 position = Vector2(268, 640)
@@ -730,10 +732,5 @@ texture_scale = 4.82
 script = ExtResource("24_kdrdr")
 
 [node name="TimeHUD" parent="." instance=ExtResource("25_kfnvh")]
-
-[node name="Label" parent="TimeHUD/Control" index="0"]
-offset_left = 154.0
-offset_right = 526.0
-offset_bottom = 59.0
 
 [editable path="TimeHUD"]
