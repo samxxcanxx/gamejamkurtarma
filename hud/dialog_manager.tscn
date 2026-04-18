@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhu6t5sk4bf43"]
+
+[ext_resource type="Script" path="res://hud/dialog_manager.gd" id="1_8y26r"]
+[ext_resource type="FontFile" uid="uid://y4plj0a7eco0" path="res://title_font.ttf" id="2_olcex"]
+[ext_resource type="AudioStream" uid="uid://b01xfmas15oa2" path="res://audios/sfx/Typewriter.MP3" id="3_pg4sv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qv550"]
+bg_color = Color(0.6, 0.6, 0.67451, 1)
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0, 0, 0, 0.682353)
+
+[node name="DialogManager" type="CanvasLayer"]
+script = ExtResource("1_8y26r")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 41.0
+offset_bottom = 153.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qv550")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 15.0
+offset_right = 15.0
+offset_bottom = 105.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "Sadece... 6 saatim kaldı"
+
+[node name="ContinueLabel" type="RichTextLabel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 133.0
+offset_right = -4.0
+offset_bottom = 238.0
+grow_horizontal = 0
+theme_override_fonts/normal_font = ExtResource("2_olcex")
+theme_override_font_sizes/normal_font_size = 64
+text = "[E] Devam Et"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_pg4sv")

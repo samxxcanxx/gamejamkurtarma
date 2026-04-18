@@ -1,0 +1,154 @@
+[gd_scene load_steps=18 format=3 uid="uid://culqrjgvbylen"]
+
+[ext_resource type="Script" path="res://player_2.gd" id="1_jr4a7"]
+[ext_resource type="Texture2D" uid="uid://c7jy6gh8fwqe2" path="res://WhatsApp Image 2026-04-18 at 06.48.08.jpeg" id="1_p5boq"]
+[ext_resource type="Script" path="res://state_machine.gd" id="3_j0w3o"]
+[ext_resource type="Script" path="res://walk.gd" id="4_jrknk"]
+[ext_resource type="Script" path="res://jump.gd" id="5_hnsdg"]
+[ext_resource type="Script" path="res://fall.gd" id="6_i8qqn"]
+[ext_resource type="Script" path="res://idle.gd" id="7_7l3n8"]
+
+[sub_resource type="Animation" id="Animation_pobso"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_a5ngd"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.8), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1w7qy"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 0.333333, 0.666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.2, 0.8), Vector2(1, 1), Vector2(0.95, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8ds7l"]
+resource_name = "land"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 0.4), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_glr72"]
+resource_name = "walk"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_81w11"]
+_data = {
+"RESET": SubResource("Animation_pobso"),
+"idle": SubResource("Animation_a5ngd"),
+"jump": SubResource("Animation_1w7qy"),
+"land": SubResource("Animation_8ds7l"),
+"walk": SubResource("Animation_glr72")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shu07"]
+size = Vector2(11, 12)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_3m4t3"]
+specular_color = Color(0.856067, 0.856067, 0.856067, 1)
+
+[sub_resource type="Gradient" id="Gradient_gcmkk"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3mql1"]
+gradient = SubResource("Gradient_gcmkk")
+width = 512
+height = 512
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.4)
+metadata/_snap_enabled = true
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_jr4a7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(50.5, 59.375)
+texture = ExtResource("1_p5boq")
+offset = Vector2(0, -8)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_81w11")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -6)
+shape = SubResource("RectangleShape2D_shu07")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("player", "animation_player")]
+script = ExtResource("3_j0w3o")
+player = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("4_jrknk")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("5_hnsdg")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("6_i8qqn")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("7_7l3n8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D"]
+modulate = Color(0.809926, 0.796151, 0.928838, 1)
+z_index = -10
+position = Vector2(-4.41074e-06, 2.14577e-06)
+scale = Vector2(320, 180)
+texture = SubResource("CanvasTexture_3m4t3")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+z_index = 2
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(-187, -222)
+color = Color(1, 1, 1, 0.945098)
+texture = SubResource("GradientTexture2D_3mql1")

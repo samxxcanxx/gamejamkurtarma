@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://qor4rv03bchd"]
+
+[ext_resource type="FontFile" uid="uid://y4plj0a7eco0" path="res://title_font.ttf" id="1_a6ixe"]
+[ext_resource type="Script" path="res://hud/time_hud.gd" id="1_xo8lr"]
+
+[node name="TimeHUD" type="CanvasLayer"]
+script = ExtResource("1_xo8lr")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_a6ixe")
+theme_override_font_sizes/font_size = 48
+text = "Kalan zaman 06:00"

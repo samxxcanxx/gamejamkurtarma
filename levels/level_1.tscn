@@ -1,0 +1,739 @@
+[gd_scene load_steps=38 format=3 uid="uid://bg74ul88sq7a2"]
+
+[ext_resource type="Texture2D" uid="uid://dnimnoyhvmxc6" path="res://object/Building_Centre.png" id="1_8jsc2"]
+[ext_resource type="Script" path="res://levels/level_1.gd" id="1_yidb1"]
+[ext_resource type="Texture2D" uid="uid://h0bunei3qwcq" path="res://grounds/BG_Land.png" id="2_cxv54"]
+[ext_resource type="PackedScene" uid="uid://bnp8cvmifov0r" path="res://charcter/player.tscn" id="2_kh5de"]
+[ext_resource type="Texture2D" uid="uid://ccgpl28a8k06b" path="res://object/Building_Left.png" id="3_bek5a"]
+[ext_resource type="Texture2D" uid="uid://d27qmmkjqk1ey" path="res://object/Building_Right.png" id="4_s7uic"]
+[ext_resource type="Texture2D" uid="uid://6jutssmmrvj7" path="res://object/Pavement_2.png" id="5_oc4qr"]
+[ext_resource type="Texture2D" uid="uid://cre0g1w36cmx6" path="res://object/Window_1.png" id="6_hj16c"]
+[ext_resource type="Texture2D" uid="uid://dmmehasf4d7ec" path="res://object/Door.png" id="7_w0akb"]
+[ext_resource type="Texture2D" uid="uid://bjx0mj5nixgm5" path="res://grounds/Barrel.png" id="8_ygr01"]
+[ext_resource type="Texture2D" uid="uid://djwfl1jobpk6n" path="res://object/Window_2.png" id="9_pwmk4"]
+[ext_resource type="Texture2D" uid="uid://bykolav3srh7y" path="res://grounds/Bench.png" id="10_a05bi"]
+[ext_resource type="Texture2D" uid="uid://ddgvon5jm8ii3" path="res://grounds/Lamp.png" id="11_vt1ra"]
+[ext_resource type="Texture2D" uid="uid://deqd4d3ind7xd" path="res://grounds/Crow.png" id="12_ofnro"]
+[ext_resource type="Texture2D" uid="uid://qadwrmrofh1d" path="res://grounds/Junk_Pile.png" id="13_1m2bo"]
+[ext_resource type="Texture2D" uid="uid://clxmg3i8awuqv" path="res://grounds/Gate.png" id="14_4fj82"]
+[ext_resource type="Texture2D" uid="uid://bgqkym0iw3sw4" path="res://grounds/Fence.png" id="15_iavii"]
+[ext_resource type="Texture2D" uid="uid://8vc2ryiog6ak" path="res://grounds/Crate.png" id="16_7eqqm"]
+[ext_resource type="Texture2D" uid="uid://cymtd5wyjigok" path="res://grounds/Sign_Post.png" id="17_f6wtr"]
+[ext_resource type="Texture2D" uid="uid://cc70b4it1nk8m" path="res://grounds/Tree.png" id="18_6i1m0"]
+[ext_resource type="Texture2D" uid="uid://77csmhurbbu7" path="res://grounds/Pot_Plant.png" id="19_ks7pa"]
+[ext_resource type="Texture2D" uid="uid://qoj1jb8rv02e" path="res://grounds/Phone_Booth.png" id="22_dkgjf"]
+[ext_resource type="PackedScene" uid="uid://cbkmbcqyjwyum" path="res://npc/npc.tscn" id="23_mkitu"]
+[ext_resource type="Script" path="res://levels/point_light_2d.gd" id="24_kdrdr"]
+[ext_resource type="PackedScene" uid="uid://qor4rv03bchd" path="res://hud/time_hud.tscn" id="25_kfnvh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4jgx"]
+size = Vector2(11413.3, 37.355)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5o8cl"]
+size = Vector2(11413.3, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13qag"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(0, 348, 150, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhf4t"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(150, 348, 150, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n0gf"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(300, 348, 150, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqmq4"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(450, 348, 150, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk6gk"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(600, 348, 150, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekrff"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(750, 348, 150, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnri8"]
+atlas = ExtResource("12_ofnro")
+region = Rect2(900, 348, 150, 174)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n56km"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13qag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhf4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n0gf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqmq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqmq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk6gk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekrff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnri8")
+}],
+"loop": true,
+"name": &"play",
+"speed": 8.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_k0bwi"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g0i1v"]
+gradient = SubResource("Gradient_k0bwi")
+width = 512
+height = 512
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.4)
+metadata/_snap_enabled = true
+
+[node name="level_1" type="Node2D"]
+script = ExtResource("1_yidb1")
+baslangic_yazilari = Array[String](["Evet bu ben. Kimsenin görmediği  \"zaman hırsızı\"", "yaşamımı böyle devam ettiriyorum... ", "Herkesin zamanını çalarak.", "bugün burada ki insanların zamanını çalacağım çünkü... ", "Hayatta kalmak için bunu yapmalyım!"])
+limit_top = -7000
+limit_bottom = 980
+
+[node name="BgLand" type="Sprite2D" parent="."]
+position = Vector2(2957, -1806)
+scale = Vector2(5, 5)
+texture = ExtResource("2_cxv54")
+
+[node name="BgLand2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(2957, -2701)
+scale = Vector2(5, 5)
+texture = ExtResource("2_cxv54")
+
+[node name="BuildingCentre" type="Sprite2D" parent="."]
+position = Vector2(1172, 641)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingCentre8" type="Sprite2D" parent="."]
+position = Vector2(4604, 628)
+texture = ExtResource("1_8jsc2")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_kh5de")]
+z_index = 2
+position = Vector2(238, 588)
+
+[node name="BuildingLeft" type="Sprite2D" parent="."]
+position = Vector2(268, 640)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight" type="Sprite2D" parent="."]
+position = Vector2(2074, 640)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre2" type="Sprite2D" parent="."]
+position = Vector2(1172, 117)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft2" type="Sprite2D" parent="."]
+position = Vector2(268, 117)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight2" type="Sprite2D" parent="."]
+position = Vector2(2074, 117)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre3" type="Sprite2D" parent="."]
+position = Vector2(1172, -405)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft3" type="Sprite2D" parent="."]
+position = Vector2(268, -405)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight3" type="Sprite2D" parent="."]
+position = Vector2(2074, -406)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre4" type="Sprite2D" parent="."]
+position = Vector2(1172, -929)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft4" type="Sprite2D" parent="."]
+position = Vector2(268, -926)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight4" type="Sprite2D" parent="."]
+position = Vector2(2074, -929)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre9" type="Sprite2D" parent="."]
+position = Vector2(8323.5, 633.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft9" type="Sprite2D" parent="."]
+position = Vector2(7419.5, 632.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight9" type="Sprite2D" parent="."]
+position = Vector2(9225.5, 632.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre10" type="Sprite2D" parent="."]
+position = Vector2(8323.5, 109.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft10" type="Sprite2D" parent="."]
+position = Vector2(7419.5, 109.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight10" type="Sprite2D" parent="."]
+position = Vector2(9225.5, 109.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre11" type="Sprite2D" parent="."]
+position = Vector2(8323.5, -412.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft11" type="Sprite2D" parent="."]
+position = Vector2(7419.5, -412.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight11" type="Sprite2D" parent="."]
+position = Vector2(9225.5, -413.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre12" type="Sprite2D" parent="."]
+position = Vector2(8323.5, -938.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft12" type="Sprite2D" parent="."]
+position = Vector2(7419.5, -932.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight12" type="Sprite2D" parent="."]
+position = Vector2(9225.5, -936.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingLeft5" type="Sprite2D" parent="."]
+position = Vector2(3699.5, 642.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight5" type="Sprite2D" parent="."]
+position = Vector2(5505.5, 642.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre5" type="Sprite2D" parent="."]
+position = Vector2(4603.5, 119.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft6" type="Sprite2D" parent="."]
+position = Vector2(3699.5, 119.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight6" type="Sprite2D" parent="."]
+position = Vector2(5505.5, 119.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre6" type="Sprite2D" parent="."]
+position = Vector2(4603.5, -402.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft7" type="Sprite2D" parent="."]
+position = Vector2(3699.5, -402.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight7" type="Sprite2D" parent="."]
+position = Vector2(5505.5, -403.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="BuildingCentre7" type="Sprite2D" parent="."]
+position = Vector2(4603.5, -921.5)
+texture = ExtResource("1_8jsc2")
+
+[node name="BuildingLeft8" type="Sprite2D" parent="."]
+position = Vector2(3699.5, -923.5)
+texture = ExtResource("3_bek5a")
+region_enabled = true
+region_rect = Rect2(903, 0, 453, 525)
+
+[node name="BuildingRight8" type="Sprite2D" parent="."]
+position = Vector2(5505.5, -919.5)
+texture = ExtResource("4_s7uic")
+region_enabled = true
+region_rect = Rect2(901, 0, 455, 525)
+
+[node name="Pavement2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(322, 941)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement3" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1034, 941)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement4" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1745.5, 940.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement5" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(2457.5, 940.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement6" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(3166.5, 940)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement7" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(3878.5, 940)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement8" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(4590, 939.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement9" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(5302, 939.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement10" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(6013.5, 939)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement11" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(6725.5, 939)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement12" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(7437, 938.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement13" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(8149, 938.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement14" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(8858, 938)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement15" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(9570, 938)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement16" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(10281.5, 937.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement17" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(10993.5, 937.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Pavement18" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(11705, 937.5)
+texture = ExtResource("5_oc4qr")
+region_enabled = true
+region_rect = Rect2(0, 202, 893, 101)
+
+[node name="Window1" type="Sprite2D" parent="."]
+position = Vector2(342, -281)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window3" type="Sprite2D" parent="."]
+position = Vector2(893, -281)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window2" type="Sprite2D" parent="."]
+position = Vector2(1460, -282)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window15" type="Sprite2D" parent="."]
+position = Vector2(1983.89, -282)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window17" type="Sprite2D" parent="."]
+position = Vector2(7473, -281.5)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window18" type="Sprite2D" parent="."]
+position = Vector2(8040, -282.5)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window19" type="Sprite2D" parent="."]
+position = Vector2(8563.89, -282.5)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(5577.28, 1402.17)
+scale = Vector2(0.997908, 25.3337)
+shape = SubResource("RectangleShape2D_a4jgx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-436, 141)
+rotation = 1.5708
+scale = Vector2(0.997908, 25.3337)
+shape = SubResource("RectangleShape2D_5o8cl")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(11760, -286)
+rotation = 1.5708
+scale = Vector2(0.997908, 25.3337)
+shape = SubResource("RectangleShape2D_5o8cl")
+
+[node name="Door" type="Sprite2D" parent="."]
+position = Vector2(371, 552)
+texture = ExtResource("7_w0akb")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 480, 700)
+
+[node name="Barrel" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(2794, 821)
+texture = ExtResource("8_ygr01")
+region_enabled = true
+region_rect = Rect2(44, 339, 192, 251)
+
+[node name="Window4" type="Sprite2D" parent="."]
+position = Vector2(8564, 475)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window12" type="Sprite2D" parent="."]
+position = Vector2(1447, 370)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window16" type="Sprite2D" parent="."]
+position = Vector2(1988.21, 370)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window13" type="Sprite2D" parent="."]
+position = Vector2(889, 370)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window6" type="Sprite2D" parent="."]
+position = Vector2(5529, 385)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window14" type="Sprite2D" parent="."]
+position = Vector2(7467, 464)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window7" type="Sprite2D" parent="."]
+position = Vector2(3769, 379)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Window5" type="Sprite2D" parent="."]
+position = Vector2(8025, 474)
+texture = ExtResource("9_pwmk4")
+region_enabled = true
+region_rect = Rect2(0, 0, 281, 314)
+
+[node name="Door2" type="Sprite2D" parent="."]
+position = Vector2(4484, 554)
+texture = ExtResource("7_w0akb")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 482, 700)
+
+[node name="Door4" type="Sprite2D" parent="."]
+position = Vector2(4813, 554)
+texture = ExtResource("7_w0akb")
+region_enabled = true
+region_rect = Rect2(0, 0, 482, 700)
+
+[node name="Bench" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(3811, 712)
+texture = ExtResource("10_a05bi")
+region_enabled = true
+region_rect = Rect2(29, 406, 689, 378)
+
+[node name="Window8" type="Sprite2D" parent="."]
+position = Vector2(5535, -290)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window9" type="Sprite2D" parent="."]
+position = Vector2(3755, -291)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window10" type="Sprite2D" parent="."]
+position = Vector2(5047, -291)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Window11" type="Sprite2D" parent="."]
+position = Vector2(4260, -292)
+texture = ExtResource("6_hj16c")
+region_enabled = true
+region_rect = Rect2(0, 0, 276, 565)
+
+[node name="Door3" type="Sprite2D" parent="."]
+position = Vector2(9150, 534)
+texture = ExtResource("7_w0akb")
+region_enabled = true
+region_rect = Rect2(0, 0, 482, 700)
+
+[node name="Lamp" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(5884, 482)
+texture = ExtResource("11_vt1ra")
+region_enabled = true
+region_rect = Rect2(0, 0, 347, 925)
+
+[node name="Lamp2" type="Sprite2D" parent="."]
+position = Vector2(7000, 430)
+texture = ExtResource("11_vt1ra")
+region_enabled = true
+region_rect = Rect2(0, 0, 347, 925)
+
+[node name="Lamp3" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(3377, 482)
+texture = ExtResource("11_vt1ra")
+region_enabled = true
+region_rect = Rect2(0, 0, 347, 925)
+
+[node name="Lamp4" type="Sprite2D" parent="."]
+position = Vector2(2381, 430)
+texture = ExtResource("11_vt1ra")
+region_enabled = true
+region_rect = Rect2(0, 0, 347, 925)
+
+[node name="JunkPile" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(221, 876)
+texture = ExtResource("13_1m2bo")
+region_enabled = true
+region_rect = Rect2(0, 730, 792, 140)
+
+[node name="Gate" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(6462, 580)
+texture = ExtResource("14_4fj82")
+
+[node name="Fence" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(6005, 631)
+texture = ExtResource("15_iavii")
+
+[node name="Fence2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(6919, 630)
+texture = ExtResource("15_iavii")
+flip_h = true
+
+[node name="Crate" type="Sprite2D" parent="."]
+position = Vector2(2589, 791)
+texture = ExtResource("16_7eqqm")
+region_enabled = true
+region_rect = Rect2(0, 0, 231, 229)
+
+[node name="SignPost" type="Sprite2D" parent="."]
+position = Vector2(11141, 567)
+texture = ExtResource("17_f6wtr")
+region_enabled = true
+region_rect = Rect2(0, 0, 302, 683)
+
+[node name="crow" type="AnimatedSprite2D" parent="."]
+position = Vector2(2670, 639)
+sprite_frames = SubResource("SpriteFrames_n56km")
+animation = &"play"
+autoplay = "play"
+frame_progress = 0.513138
+
+[node name="Tree" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(206, 341)
+texture = ExtResource("18_6i1m0")
+region_enabled = true
+region_rect = Rect2(68, 50, 1074, 1212)
+
+[node name="PotPlant" type="Sprite2D" parent="."]
+position = Vector2(2266, 499)
+texture = ExtResource("19_ks7pa")
+region_enabled = true
+region_rect = Rect2(525, 38, 250, 826)
+
+[node name="PhoneBooth" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(9640, 460)
+texture = ExtResource("22_dkgjf")
+region_enabled = true
+region_rect = Rect2(0, 0, 418, 935)
+
+[node name="NPC" parent="." instance=ExtResource("23_mkitu")]
+z_index = 2
+position = Vector2(2430, 556)
+kalan_zaman = 6
+
+[node name="NPC2" parent="." instance=ExtResource("23_mkitu")]
+z_index = 1
+position = Vector2(10291, 523)
+kalan_zaman = 8
+
+[node name="NPC3" parent="." instance=ExtResource("23_mkitu")]
+z_index = 1
+position = Vector2(4869, 557)
+kalan_zaman = 4
+
+[node name="NPC4" parent="." instance=ExtResource("23_mkitu")]
+z_index = 2
+position = Vector2(7468, 557)
+kalan_zaman = 3
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+z_index = 2
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(2389, 126)
+color = Color(1, 1, 1, 0.945098)
+texture = SubResource("GradientTexture2D_g0i1v")
+texture_scale = 4.82
+script = ExtResource("24_kdrdr")
+
+[node name="TimeHUD" parent="." instance=ExtResource("25_kfnvh")]
+
+[node name="Label" parent="TimeHUD/Control" index="0"]
+offset_left = 154.0
+offset_right = 526.0
+offset_bottom = 59.0
+
+[editable path="TimeHUD"]

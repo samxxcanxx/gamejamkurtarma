@@ -1,0 +1,165 @@
+[gd_scene load_steps=22 format=3 uid="uid://cbkmbcqyjwyum"]
+
+[ext_resource type="Script" path="res://npc.gd" id="1_d1tka"]
+[ext_resource type="Texture2D" uid="uid://dd1q2xdxtifw8" path="res://npc/NPC_Idle.png" id="2_1ssd8"]
+[ext_resource type="Texture2D" uid="uid://d3s7u211q4js4" path="res://npc/NPC_Walk.png" id="3_0hn30"]
+[ext_resource type="FontFile" uid="uid://y4plj0a7eco0" path="res://title_font.ttf" id="4_40kg4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yw5oy"]
+radius = 3.4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b1e8"]
+atlas = ExtResource("2_1ssd8")
+region = Rect2(0, 0, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tya36"]
+atlas = ExtResource("2_1ssd8")
+region = Rect2(520, 0, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gi3ts"]
+atlas = ExtResource("2_1ssd8")
+region = Rect2(1040, 0, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqvam"]
+atlas = ExtResource("2_1ssd8")
+region = Rect2(0, 729, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p87hg"]
+atlas = ExtResource("2_1ssd8")
+region = Rect2(520, 729, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4uis"]
+atlas = ExtResource("2_1ssd8")
+region = Rect2(1040, 729, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tj7r7"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(0, 0, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n4r4"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(520, 0, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pscve"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(1040, 0, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ctoo"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(0, 729, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46n66"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(520, 729, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0m0w"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(1040, 729, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14k02"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(0, 1458, 520, 729)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkb2b"]
+atlas = ExtResource("3_0hn30")
+region = Rect2(520, 1458, 520, 729)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7swi3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b1e8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tya36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gi3ts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqvam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p87hg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q4uis")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tj7r7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1n4r4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pscve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ctoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46n66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0m0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14k02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkb2b")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bbk15"]
+
+[node name="NPC" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_d1tka")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 64)
+scale = Vector2(20, 20)
+shape = SubResource("CapsuleShape2D_yw5oy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7swi3")
+animation = &"walk"
+frame_progress = 0.0863672
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(55, 55)
+shape = SubResource("CircleShape2D_bbk15")
+
+[node name="InteractLabel" type="Label" parent="."]
+visible = false
+offset_left = -457.0
+offset_top = -499.0
+offset_right = 1293.0
+offset_bottom = -150.0
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("4_40kg4")
+theme_override_font_sizes/font_size = 128
+text = "[E] Zamanı Çal"
+
+[node name="TimeLabel" type="Label" parent="."]
+visible = false
+offset_left = -457.0
+offset_top = -662.0
+offset_right = 1293.0
+offset_bottom = -313.0
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("4_40kg4")
+theme_override_font_sizes/font_size = 128
+text = "[E] Zamanı Çal"
