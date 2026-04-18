@@ -66,7 +66,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_36kon"]
 size = Vector2(7, 8)
 
-[node name="MiniChar" type="CharacterBody2D"]
+[node name="MiniChar" type="CharacterBody2D" groups=["Player"]]
 script = ExtResource("1_snslx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

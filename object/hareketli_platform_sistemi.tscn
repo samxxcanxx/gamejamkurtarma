@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxyeaxg82iqth"]
+
+[ext_resource type="Texture2D" uid="uid://bgysarv7pgdbc" path="res://object/moving_platform.png" id="1_6njhl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mvd7u"]
+radius = 3.0
+height = 24.0
+
+[node name="HareketliPlatformSistemi" type="AnimatableBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_mvd7u")
+
+[node name="MovingPlatform" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_6njhl")
+region_enabled = true
+region_rect = Rect2(16, 17, 24, 7)

@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6weiglkngha8"]
+
+[ext_resource type="Script" path="res://kirilan_platform.gd" id="1_pxhg3"]
+[ext_resource type="Texture2D" uid="uid://1hktmy2t2evl" path="res://charcter/alphaBG_tileset.png" id="2_bii77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nd5oo"]
+size = Vector2(2, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eou8n"]
+size = Vector2(19, 2)
+
+[node name="KirilanPlatform" type="AnimatableBody2D"]
+texture_filter = 1
+script = ExtResource("1_pxhg3")
+dusme_hizi = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_nd5oo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_bii77")
+region_enabled = true
+region_rect = Rect2(27, 16, 19, 2)
+
+[node name="Tetikleyici" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tetikleyici"]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_eou8n")
