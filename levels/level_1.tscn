@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://bg74ul88sq7a2"]
+[gd_scene load_steps=40 format=3 uid="uid://bg74ul88sq7a2"]
 
 [ext_resource type="Texture2D" uid="uid://dnimnoyhvmxc6" path="res://object/Building_Centre.png" id="1_8jsc2"]
 [ext_resource type="Script" path="res://levels/level_1.gd" id="1_yidb1"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://cbkmbcqyjwyum" path="res://npc/npc.tscn" id="23_mkitu"]
 [ext_resource type="Script" path="res://levels/point_light_2d.gd" id="24_kdrdr"]
 [ext_resource type="PackedScene" uid="uid://qor4rv03bchd" path="res://hud/time_hud.tscn" id="25_kfnvh"]
+[ext_resource type="PackedScene" uid="uid://63q2yvkoxtk4" path="res://levels/mini_game_1.tscn" id="25_sa6b3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a4jgx"]
 size = Vector2(11413.3, 37.355)
@@ -704,6 +705,7 @@ region_rect = Rect2(0, 0, 418, 935)
 [node name="NPC" parent="." instance=ExtResource("23_mkitu")]
 z_index = 2
 position = Vector2(2430, 556)
+minigame_scene = ExtResource("25_sa6b3")
 kalan_zaman = 6
 
 [node name="NPC2" parent="." instance=ExtResource("23_mkitu")]
@@ -735,7 +737,7 @@ script = ExtResource("24_kdrdr")
 z_index = 2
 texture_filter = 2
 texture_repeat = 2
-position = Vector2(3265, 171)
+position = Vector2(3383, 171)
 color = Color(1, 1, 1, 0.945098)
 texture = SubResource("GradientTexture2D_g0i1v")
 texture_scale = 4.82

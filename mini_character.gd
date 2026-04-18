@@ -1,72 +1,72 @@
 extends CharacterBody2D
 
-# Hız değerlerini ayırıyoruz
-const WALK_SPEED = 120.0
-const SPRINT_SPEED = 240.0
-const JUMP_VELOCITY = -400.0
+const WALK_SPEED = 100.0
+const SPRINT_SPEED = 160.0
+const JUMP_VELOCITY = -300.0
 
-# Proje ayarlarından varsayılan yerçekimi değerini çekiyoruz
 var gravity = 1800
 
-# AnimatedSprite2D düğümünü koda bağlıyoruz
 @onready var animated_sprite = $AnimatedSprite2D
+@onready var camera = $Camera2D # Kamerayı koda bağlayıp güvenceye alıyoruz
+var spawn_point: Vector2 # 1. EKLENEN: Başlangıç noktasını tutacak değişken
+
+func _ready():
+    print("🏃‍♂️ DEBUG [MiniChar]: Mini-Oyun Karakteri doğdu!")
+    
+    # 2. EKLENEN: Karakterin sahneye ilk konduğu yeri kaydet
+    spawn_point = global_position 
+    print("📍 DEBUG [MiniChar]: Checkpoint (Kayıt Noktası) ayarlandı: ", spawn_point)
+    
+    if camera:
+        camera.make_current()
+    else:
+        push_error("❌ HATA [MiniChar]: Camera2D bulunamadı!")
 
 func _physics_process(delta):
-	if DialogManager.is_dialog_active:
-		# Yerçekimini uygulamaya devam et (havadayken konuşma başlarsa havada asılı kalmasın)
-		if not is_on_floor():
-			velocity.y += gravity * delta
-			
-		# Yatay hızı sıfırla ve durma animasyonunu oynat
-		velocity.x = move_toward(velocity.x, 0, WALK_SPEED)
-		$AnimatedSprite2D.play("idle")
-		move_and_slide()
-		
-		return
-	# 1. YERÇEKİMİ
-	if not is_on_floor():
-		velocity.y += gravity * delta
+    # DİYALOG KONTROLÜNÜ TAMAMEN SİLDİK, BURASI MİNİ-OYUN!
+    
+    # 1. YERÇEKİMİ
+    if not is_on_floor():
+        velocity.y += gravity * delta
 
-	# 2. ZIPLAMA
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+    # 2. ZIPLAMA
+    if Input.is_action_just_pressed("jump") and is_on_floor():
+        velocity.y = JUMP_VELOCITY
 
-	# 3. HIZ BELİRLEME
-	var current_speed = WALK_SPEED 
-	
-	if Input.is_action_pressed("sprint"): 
-		current_speed = SPRINT_SPEED
+    # 3. HIZ BELİRLEME
+    var current_speed = WALK_SPEED 
+    if Input.is_action_pressed("sprint"): 
+        current_speed = SPRINT_SPEED
 
-	# 4. HAREKET VE YÜZÜNÜ DÖNME
-	var direction = Input.get_axis("left", "right")
-	
-	if direction:
-		velocity.x = direction * current_speed
-		
-		if direction > 0:
-			animated_sprite.flip_h = false # Sağa bak
-		elif direction < 0:
-			animated_sprite.flip_h = true  # Sola bak
-	else:
-		velocity.x = move_toward(velocity.x, 0, current_speed)
+    # 4. HAREKET VE YÜZÜNÜ DÖNME
+    var direction = Input.get_axis("left", "right")
+    if direction:
+        velocity.x = direction * current_speed
+        if direction > 0:
+            animated_sprite.flip_h = false 
+        elif direction < 0:
+            animated_sprite.flip_h = true  
+    else:
+        velocity.x = move_toward(velocity.x, 0, current_speed)
 
-	# 5. HESAPLANAN HAREKETİ UYGULA
-	move_and_slide()
+    move_and_slide()
 
-	# 6. ANİMASYONLARI KONTROL ETME
-	if not is_on_floor():
-		animated_sprite.play("jump")
-	else:
-		if direction == 0:
-			animated_sprite.play("idle")
-		else:
-			animated_sprite.play("walk") # Artık sadece walk var
-			
-	# 7. ANİMASYON HIZINI AYARLAMA (Cila)
-	# Eğer karakter yerdeyse, hareket ediyorsa ve sprint tuşuna basılıyorsa:
-	if is_on_floor() and direction != 0 and Input.is_action_pressed("sprint"):
-		# Animasyonu normalinden daha hızlı oynat
-		animated_sprite.speed_scale = 1.8 
-	else:
-		# Sprint bırakıldığında veya durduğunda hızı normale (1.0) döndür
-		animated_sprite.speed_scale = 1.0
+    # 5. ANİMASYONLARI KONTROL ETME
+    if not is_on_floor():
+        animated_sprite.play("jump")
+    else:
+        if direction == 0:
+            animated_sprite.play("idle")
+        else:
+            animated_sprite.play("walk") 
+            
+    # 6. ANİMASYON HIZINI AYARLAMA
+    if is_on_floor() and direction != 0 and Input.is_action_pressed("sprint"):
+        animated_sprite.speed_scale = 1.8 
+    else:
+        animated_sprite.speed_scale = 1.0
+func _on_death_zone_body_entered(body):
+    if body == self: # Çarpan şey MiniChar'ın kendisiyse
+        global_position = spawn_point # Başa ışınla
+        velocity = Vector2.ZERO # Düşme hızını sıfırla (yoksa ışınlandığı gibi saniyesinde yere çakılır)
+        print("💀 DEBUG [MiniChar]: Karakter düştü, başa sarıldı!")

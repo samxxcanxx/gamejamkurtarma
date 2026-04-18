@@ -5,7 +5,7 @@ extends CharacterBody2D
 # ==========================================
 @export var speed: float = 250.0
 @export var patrol_distance: float = 200.0
-
+@export var minigame_scene: PackedScene
 @export_group("Zaman Sistemi")
 @export var kalan_zaman: int = 12
 
@@ -84,16 +84,21 @@ func update_time_text():
 	time_label.text = "Kalan Zaman: " + str(kalan_zaman) + " Saat"
 
 func zaman_cal():
-	# NPC'nin kendi zamanı varsa çal
 	if kalan_zaman > 0:
-		kalan_zaman -= 1
-		update_time_text()
+		# 1. Ana oyunu tamamen dondur (Karakter, zaman, kargalar her şey durur)
+		get_tree().paused = true
 		
-		# Oyuncuya zaman ekle (Örn: 10 dakika ekler)
-		Global.player_time += 10.0 
-		
-		# BURADA MİNİGAME SAHNESİNE GEÇİŞ YAPILABİLİR:
-		# get_tree().change_scene_to_file("res://Minigames/TimeStealGame.tscn")
+		# 2. Mini-oyun sahnesini yarat
+		if minigame_scene:
+			var minigame_instance = minigame_scene.instantiate()
+			
+			# 3. Yaratılan sahneyi mevcut ana ekrana (Root) yapıştır
+			get_tree().root.add_child(minigame_instance)
+			
+			kalan_zaman -= 1
+			update_time_text()
+		else:
+			print("⚠️ HATA: NPC'nin minigame_scene boş!")
 # --- ÇİFTLİ YAZI ANİMASYONU ---
 func animate_label(is_showing: bool):
 	if label_tween and label_tween.is_valid():

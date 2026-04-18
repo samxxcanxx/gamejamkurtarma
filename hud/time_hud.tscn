@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bg8dljwd02ryw" path="res://audios/sfx/clock.MP3" id="3_207l2"]
 
 [node name="TimeHUD" type="CanvasLayer"]
+process_mode = 3
 script = ExtResource("1_xo8lr")
 
 [node name="Control" type="Control" parent="."]
