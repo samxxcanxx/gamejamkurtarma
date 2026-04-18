@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=3 uid="uid://bnp8cvmifov0r"]
 
 [ext_resource type="Texture2D" uid="uid://b1p5n6v3a87qr" path="res://charcter/Player_Idle.png" id="1_hsnvq"]
-[ext_resource type="Script" path="res://charcter/player.gd" id="1_hw2ul"]
+[ext_resource type="Script" path="res://player.gd" id="1_hw2ul"]
 [ext_resource type="Texture2D" uid="uid://bm60i4316y84v" path="res://charcter/Player_Jump.png" id="2_ocgwa"]
 [ext_resource type="Texture2D" uid="uid://nmluatm7ppnx" path="res://charcter/Player_Run.png" id="3_jijv3"]
 
